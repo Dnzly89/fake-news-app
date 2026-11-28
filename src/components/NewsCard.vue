@@ -63,6 +63,7 @@ const formatDate = (date: string) => {
 
 <style scoped>
 
+
 .news-card {
   display: flex;
   flex-direction: column;
@@ -99,6 +100,7 @@ const formatDate = (date: string) => {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
@@ -120,6 +122,7 @@ const formatDate = (date: string) => {
   line-height: 1.45;
   letter-spacing: -0.4px;
   text-align: left;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 
@@ -139,6 +142,7 @@ const formatDate = (date: string) => {
   font-size: 14px;
   line-height: 1.7;
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 /* Источник и дата */
@@ -172,6 +176,7 @@ const formatDate = (date: string) => {
 
 .news-card button {
   align-self: flex-start;
+  min-height: 42px;
   margin: 0 24px 22px;
   padding: 10px 16px;
   border: 1px solid #dbe5f3;
@@ -199,29 +204,84 @@ const formatDate = (date: string) => {
   background: #ffe4e8;
 }
 
-/* Мобильная версия */
+/* Планшеты */
 
-@media (max-width: 520px) {
+@media (max-width: 900px) {
   .news-card img {
     height: 200px;
   }
 
   .news-card__link h2 {
-    margin: 18px 18px 10px;
+    margin: 18px 20px 10px;
     font-size: 17px;
   }
 
   .news-card__link p {
-    margin: 0 18px 16px;
+    margin: 0 20px 16px;
   }
 
   .news-card__meta {
-    margin: 0 18px 18px;
+    margin: 0 20px 18px;
   }
 
   .news-card button {
-    margin: 0 18px 18px;
+    margin: 0 20px 20px;
   }
 }
+
+/* Телефоны */
+
+@media (max-width: 520px) {
+  .news-card {
+    border-radius: 13px;
+  }
+
+  .news-card:hover {
+    transform: none;
+  }
+
+  .news-card img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .news-card__link h2 {
+    margin: 17px 16px 9px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .news-card__link p {
+    margin: 0 16px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .news-card__meta {
+    gap: 6px;
+    margin: 0 16px 16px;
+    font-size: 11px;
+  }
+
+  .news-card button {
+    align-self: stretch;
+    min-height: 44px;
+    margin: 0 16px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Очень маленькие экраны */
+
+@media (max-width: 360px) {
+  .news-card__link h2 {
+    font-size: 15px;
+  }
+
+  .news-card__meta {
+    font-size: 10px;
+  }
+}
+
 
 </style>

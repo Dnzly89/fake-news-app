@@ -80,18 +80,22 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+
 .article-page {
+  width: 100%;
   max-width: 960px;
+  min-width: 0;
   margin: 0 auto;
   padding: 20px 0 60px;
   text-align: left;
 }
 
 .back-link {
- display: flex;
+  display: flex;
   width: fit-content;
   align-items: center;
-  margin-bottom: 28px;
+  min-height: 44px;
+  margin-bottom: 24px;
   color: #356ae6;
   font-size: 14px;
   font-weight: 650;
@@ -119,12 +123,14 @@ onMounted(async () => {
 }
 
 .article-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
 .article-content {
+  min-width: 0;
   padding: 36px 48px 42px;
 }
 
@@ -143,6 +149,7 @@ onMounted(async () => {
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.6px;
+  overflow-wrap: anywhere;
 }
 
 .meta-separator {
@@ -172,6 +179,7 @@ onMounted(async () => {
   color: #475569;
   font-size: 17px;
   line-height: 1.9;
+  overflow-wrap: anywhere;
 }
 
 .article-footer {
@@ -184,7 +192,9 @@ onMounted(async () => {
 .back-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  min-height: 46px;
   padding: 13px 20px;
   border-radius: 10px;
   background: #356ae6;
@@ -217,25 +227,112 @@ onMounted(async () => {
   color: #64748b;
 }
 
-@media (max-width: 700px) {
+/* Планшеты */
+
+@media (max-width: 900px) {
   .article-page {
-    padding-top: 10px;
+    max-width: 100%;
+    padding-top: 12px;
   }
 
   .article-image {
-    height: 260px;
+    height: 340px;
   }
 
   .article-content {
-    padding: 24px 20px 28px;
+    padding: 30px 32px 36px;
   }
 
   .article h1 {
-    font-size: 27px;
+    font-size: 31px;
+  }
+}
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+  .article-page {
+    padding: 4px 0 32px;
+  }
+
+  .back-link {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+
+  .article {
+    border-radius: 13px;
+  }
+
+  .article-image {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-content {
+    padding: 22px 18px 24px;
+  }
+
+  .article-meta {
+    gap: 7px;
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  .article h1 {
+    font-size: 24px;
+    line-height: 1.35;
+    letter-spacing: -0.4px;
+  }
+
+  .article-divider {
+    margin: 20px 0;
   }
 
   .article-description {
     font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .article-footer {
+    margin-top: 26px;
+    padding-top: 20px;
+  }
+
+  .original-link {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+  }
+
+  .not-found {
+    padding: 45px 18px;
+  }
+
+  .not-found h1 {
+    font-size: 23px;
+  }
+
+  .not-found p {
+    font-size: 14px;
+    line-height: 1.6;
   }
 }
+
+/* Маленькие телефоны */
+
+@media (max-width: 360px) {
+  .article-content {
+    padding: 18px 14px 20px;
+  }
+
+  .article h1 {
+    font-size: 21px;
+  }
+
+  .article-description {
+    font-size: 14px;
+  }
+}
+
 </style>

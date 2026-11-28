@@ -1,39 +1,51 @@
+
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useNewsStore } from '../stores/news.store'
 
 const newsStore = useNewsStore()
 
 const favoritesCount = computed(() => newsStore.favorites.length)
+
+const isMenuOpen = ref(false)
+
+const closeMenu = () => {
+  isMenuOpen.value = false
+}
 </script>
 
 <template>
   <header class="header">
     <div class="header__container">
-      <RouterLink to="/" class="logo">
+      <RouterLink to="/" class="logo" @click="closeMenu">
         <span class="logo__icon">FN</span>
         <span class="logo__text">Fake News</span>
       </RouterLink>
 
-      <nav class="nav">
-        <RouterLink to="/" class="nav__link">
+      <nav class="nav" :class="{ 'nav--open': isMenuOpen }">
+        <RouterLink to="/" class="nav__link" @click="closeMenu">
           Главная
         </RouterLink>
 
-        <RouterLink to="/news" class="nav__link">
+        <RouterLink to="/news" class="nav__link" @click="closeMenu">
           Новости
         </RouterLink>
 
-        <RouterLink to="/favorites" class="nav__link">
+        <RouterLink to="/favorites" class="nav__link" @click="closeMenu">
           Избранное
           <span class="favorites-count">
-          {{ favoritesCount }}
-        </span>
+            {{ favoritesCount }}
+          </span>
         </RouterLink>
       </nav>
 
-      <button class="menu-button" aria-label="Открыть меню">
-        ☰
+      <button
+        class="menu-button"
+        :aria-expanded="isMenuOpen"
+        :aria-label="isMenuOpen ? 'Закрыть меню' : 'Открыть меню'"
+        @click="isMenuOpen = !isMenuOpen"
+      >
+        {{ isMenuOpen ? '✕' : '☰' }}
       </button>
     </div>
   </header>
@@ -49,6 +61,7 @@ const favoritesCount = computed(() => newsStore.favorites.length)
 }
 
 .header__container {
+  position: relative;
   max-width: 1200px;
   height: 72px;
   margin: 0 auto;
@@ -140,15 +153,14 @@ const favoritesCount = computed(() => newsStore.favorites.length)
 
 .menu-button {
   display: none;
-
   border: none;
   background: transparent;
   color: #ffffff;
-
   font-size: 26px;
   cursor: pointer;
 }
 
+/* Планшеты и мобильные устройства */
 @media (max-width: 700px) {
   .header__container {
     height: 64px;
@@ -161,10 +173,35 @@ const favoritesCount = computed(() => newsStore.favorites.length)
 
   .nav {
     display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+
+    padding: 12px 16px 16px;
+
+    background: #111827;
+    border-top: 1px solid #1f2937;
+    border-bottom: 1px solid #1f2937;
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav__link {
+    padding: 13px 16px;
+    font-size: 15px;
   }
 
   .menu-button {
     display: block;
+    width: 42px;
+    height: 42px;
   }
 }
 </style>

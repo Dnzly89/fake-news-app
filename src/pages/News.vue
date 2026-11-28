@@ -114,10 +114,12 @@ onMounted(() => {
 </template>
 
 <style scoped>
+
 .news-page {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  min-width: 0;
 }
 
 .news-header {
@@ -146,6 +148,8 @@ onMounted(() => {
   letter-spacing: 1.8px;
 }
 
+/* Категории */
+
 .categories {
   display: flex;
   justify-content: center;
@@ -155,6 +159,7 @@ onMounted(() => {
 }
 
 .categories button {
+  flex-shrink: 0;
   padding: 11px 20px;
   border: 1px solid #e2e8f0;
   border-radius: 30px;
@@ -183,10 +188,13 @@ onMounted(() => {
   outline-offset: 3px;
 }
 
+/* Поиск */
+
 .search-form {
   display: flex;
   gap: 12px;
   width: 100%;
+  min-width: 0;
 }
 
 .search-form input {
@@ -212,6 +220,8 @@ onMounted(() => {
 }
 
 .search-form button {
+  flex-shrink: 0;
+  min-height: 48px;
   padding: 14px 28px;
   border: 1px solid #356ae6;
   border-radius: 12px;
@@ -243,6 +253,8 @@ onMounted(() => {
   border-color: #cbd5e1;
 }
 
+/* Сетка новостей */
+
 .news-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -260,17 +272,15 @@ onMounted(() => {
   color: #dc2626;
 }
 
-@media (max-width: 700px) {
-  .news-header {
-    padding-top: 8px;
+/* Планшеты */
+
+@media (max-width: 900px) {
+  .news-page {
+    gap: 24px;
   }
 
-  .news-header h1 {
-    font-size: 34px;
-  }
-
-  .news-header p {
-    font-size: 15px;
+  .news-list {
+    gap: 20px;
   }
 
   .categories {
@@ -279,20 +289,70 @@ onMounted(() => {
   }
 
   .categories button {
-    padding: 9px 15px;
+    padding: 10px 16px;
+  }
+}
+
+/* Телефоны */
+
+@media (max-width: 600px) {
+  .news-header {
+    padding-top: 8px;
+  }
+
+  .news-header h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .news-header p {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .news-label {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .categories {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 20px -16px;
+    padding: 4px 16px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .categories button {
+    padding: 10px 16px;
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .search-form {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .search-form input {
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
   }
 
   .search-form button {
-    flex: 1;
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 13px;
   }
 
   .news-list {
@@ -300,4 +360,21 @@ onMounted(() => {
     gap: 20px;
   }
 }
+
+/* Очень маленькие телефоны */
+
+@media (max-width: 360px) {
+  .news-header h1 {
+    font-size: 30px;
+  }
+
+  .search-form {
+    gap: 8px;
+  }
+
+  .search-form button {
+    font-size: 12px;
+  }
+}
+
 </style>

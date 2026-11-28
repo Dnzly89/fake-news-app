@@ -115,10 +115,12 @@ onMounted(() => {
 </template>
 
 <style scoped>
+
 .home {
   display: flex;
   flex-direction: column;
   gap: 56px;
+  min-width: 0;
 }
 
 .hero {
@@ -137,6 +139,7 @@ onMounted(() => {
   position: relative;
   z-index: 1;
   max-width: 600px;
+  min-width: 0;
 }
 
 .hero__label,
@@ -187,6 +190,7 @@ onMounted(() => {
   font-size: clamp(120px, 22vw, 280px);
   font-weight: 900;
   color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
 }
 
 .section-heading {
@@ -203,27 +207,35 @@ onMounted(() => {
   color: #111827;
 }
 
+
 .featured__card {
   position: relative;
   display: block;
+  width: 100%;
   height: 380px;
   overflow: hidden;
   border-radius: 16px;
   color: white;
   text-decoration: none;
   background: #1f2937;
+  isolation: isolate;
 }
 
 .featured__card img {
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.4s;
+  overflow: clip;
 }
 
 .featured__card:hover img {
   transform: scale(1.04);
 }
+
 
 .featured__overlay {
   position: absolute;
@@ -251,6 +263,7 @@ onMounted(() => {
   max-width: 750px;
   margin: 14px 0 8px;
   font-size: clamp(22px, 3vw, 32px);
+  overflow-wrap: anywhere;
 }
 
 .featured__overlay p {
@@ -271,6 +284,7 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  min-width: 0;
 }
 
 .status {
@@ -294,45 +308,116 @@ onMounted(() => {
   cursor: pointer;
 }
 
-@media (max-width: 768px) {
+/* Планшеты */
+@media (max-width: 900px) {
   .hero {
-    min-height: 280px;
-    padding: 28px;
+    padding: 36px;
   }
 
   .news-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
 
   .featured__card {
-    height: 320px;
+    height: 340px;
   }
 }
 
-@media (max-width: 520px) {
+/* Телефоны */
+@media (max-width: 600px) {
   .home {
     gap: 38px;
   }
 
   .hero {
-    padding: 24px;
+    min-height: 280px;
+    padding: 26px 22px;
+    border-radius: 16px;
   }
 
-  .news-grid {
-    grid-template-columns: 1fr;
+  .hero__content {
+    max-width: 100%;
   }
 
-  .featured__card {
-    height: 300px;
+  .hero h1 {
+    font-size: clamp(32px, 8vw, 42px);
   }
 
-  .featured__overlay {
-    padding: 20px;
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero__decoration {
+    right: -5%;
+    font-size: 150px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .section-heading h2 {
     font-size: 23px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .featured__card {
+    height: 280px;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .featured__overlay {
+    padding: 18px;
+  }
+
+  .featured__overlay h3 {
+    font-size: 21px;
+  }
+
+  .featured__overlay p {
+    font-size: 13px;
+  }
+
+  .section-link {
+    font-size: 14px;
+  }
+}
+
+/* Узкие телефоны */
+@media (max-width: 380px) {
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .hero__label,
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero__button {
+    padding: 12px 17px;
+    font-size: 14px;
+  }
+
+  .featured__overlay {
+    padding: 14px;
+  }
+
+  .featured__overlay h3 {
+    font-size: 18px;
   }
 }
 </style>

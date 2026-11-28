@@ -49,10 +49,12 @@ const newsStore = useNewsStore()
 </template>
 
 <style scoped>
+
 .favorites-page {
   display: flex;
   flex-direction: column;
   gap: 36px;
+  min-width: 0;
 }
 
 .favorites-header {
@@ -79,6 +81,7 @@ const newsStore = useNewsStore()
   margin: 0;
   color: #64748b;
   font-size: 16px;
+  line-height: 1.6;
 }
 
 .favorites-count {
@@ -104,6 +107,7 @@ const newsStore = useNewsStore()
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
+  min-width: 0;
 }
 
 .empty-state {
@@ -146,6 +150,7 @@ const newsStore = useNewsStore()
 .browse-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-top: 26px;
   padding: 13px 20px;
@@ -162,9 +167,34 @@ const newsStore = useNewsStore()
   background: #2856c7;
 }
 
-@media (max-width: 700px) {
+/* Планшеты */
+@media (max-width: 900px) {
+  .favorites-list {
+    gap: 20px;
+  }
+
   .favorites-header h1 {
-    font-size: 34px;
+    font-size: 38px;
+  }
+}
+
+/* Телефоны */
+@media (max-width: 700px) {
+  .favorites-page {
+    gap: 28px;
+  }
+
+  .favorites-header {
+    padding-top: 8px;
+  }
+
+  .favorites-header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .favorites-header p {
+    font-size: 14px;
   }
 
   .favorites-list {
@@ -176,4 +206,32 @@ const newsStore = useNewsStore()
     padding: 45px 20px;
   }
 }
+
+/* Узкие телефоны */
+@media (max-width: 380px) {
+  .favorites-label {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
+  .favorites-header h1 {
+    font-size: 28px;
+  }
+
+  .favorites-count {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+
+  .empty-state h2 {
+    font-size: 21px;
+  }
+
+  .browse-button {
+    width: 100%;
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
 </style>
